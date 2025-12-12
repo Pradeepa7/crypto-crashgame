@@ -1,0 +1,183 @@
+/* ===================== GLOBAL BACKGROUND ===================== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #0a0f24, #000000);
+  overflow-x: hidden;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Wrapper */
+.crash-wrapper {
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+/* Neon Glow Backdrop */
+.crash-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+  background: linear-gradient(135deg, #ff00bf, #00d9ff, #00ff95);
+  filter: blur(150px);
+  animation: glowMove 18s ease-in-out infinite alternate;
+  opacity: 0.22;
+  z-index: -1;
+  will-change: transform;
+}
+
+/* GPU Animation */
+@keyframes glowMove {
+  0% {
+    transform: translate(-10%, -10%) scale(1.1);
+  }
+  100% {
+    transform: translate(10%, 10%) scale(1.1);
+  }
+}
+
+/* ===================== TITLE ===================== */
+.game-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #00eaff;
+  text-shadow: 0 0 15px #00eaff;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* ===================== MULTIPLIER BOX ===================== */
+.multiplier-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  padding: 35px;
+  border-radius: 25px;
+  display: inline-block;
+  width: 80%;
+  max-width: 420px;
+  margin-bottom: 30px;
+  box-shadow: 0 0 22px rgba(0, 255, 255, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.multiplier-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.32);
+}
+
+/* Display */
+.multiplier-display {
+  font-size: 3.7rem;
+  font-weight: 700;
+  color: #00ffcc;
+  text-shadow: 0 0 18px #00ffcc;
+  margin-top: 20px;
+}
+
+/* ===================== ROCKET ===================== */
+.rocket {
+  font-size: 3rem;
+  animation: float 1.8s ease-in-out infinite;
+  user-select: none;
+  will-change: transform;
+}
+
+.takeoff {
+  animation: rocketUp 0.6s linear infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* Rocket Up Animation */
+@keyframes rocketUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-25px); }
+}
+
+/* ===================== CHART BOX ===================== */
+.chart-container {
+  width: 92%;
+  max-width: 650px;
+  height: 280px;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 20px;
+  border: 1px solid rgba(0,255,255,0.18);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(0,255,255,0.18);
+  transition: box-shadow 0.3s ease;
+}
+
+.chart-container:hover {
+  box-shadow: 0 0 35px rgba(0,255,255,0.25);
+}
+
+/* ===================== BUTTONS ===================== */
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.btn {
+  font-size: 1.3rem;
+  padding: 12px 35px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Neon Blue */
+.btn-glow {
+  background: linear-gradient(90deg, #008cff, #00e7ff);
+  box-shadow: 0 0 18px #00e7ff;
+}
+
+.btn-glow:hover:not(:disabled) {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px #00e7ff;
+}
+
+/* Neon Green */
+.btn-glow-green {
+  background: linear-gradient(90deg, #00ff88, #00ffaa);
+  box-shadow: 0 0 18px #00ff88;
+}
+
+.btn-glow-green:hover:not(:disabled) {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px #00ffb6;
+}
+
+/* Disabled */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none !important;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 600px) {
+  .game-title { font-size: 2.2rem; }
+  .multiplier-display { font-size: 2.7rem; }
+  .rocket { font-size: 2.4rem; }
+  .chart-container { height: 240px; }
+  .btn { width: 100%; }
+}
