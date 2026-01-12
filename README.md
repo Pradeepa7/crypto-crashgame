@@ -54,7 +54,7 @@ A **real-time multiplayer crash betting game** where players place bets in USD u
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/Pradeepa7/crypto-crashgame.git
+
 cd crypto-crashgame
 ```
 
